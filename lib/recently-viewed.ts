@@ -1,11 +1,25 @@
 const STORAGE_KEY = "rc-recently-viewed";
 const MAX_ITEMS = 4;
 
+/**
+ * Kept in sessionStorage, so the list is gone when the tab closes. The
+ * visitor never asked for it to be remembered, and Belgian law (art. 10/2 of
+ * the Act of 30 July 2018) only exempts storage strictly needed for a service
+ * they requested; a list that lasts one visit stays within that.
+ */
+function storage() {
+  // Lists saved before the switch lived in localStorage; drop them.
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {}
+  return window.sessionStorage;
+}
+
 export function getRecentlyViewedHandles(): string[] {
   if (typeof window === "undefined") return [];
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = storage().getItem(STORAGE_KEY);
     if (!raw) return [];
 
     const parsed = JSON.parse(raw);
@@ -25,7 +39,11 @@ export function addRecentlyViewed(handle: string) {
     ...getRecentlyViewedHandles().filter((item) => item !== handle),
   ].slice(0, MAX_ITEMS);
 
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  try {
+    storage().setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Storage blocked (private mode, quota): the list just stays empty.
+  }
 }
 
 export function getDisplayRecentlyViewedHandles(

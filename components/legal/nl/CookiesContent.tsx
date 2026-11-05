@@ -49,8 +49,8 @@ const STORAGE = [
   },
   {
     name: "rc-recently-viewed",
-    purpose: "De laatste producten tonen die u hebt bekeken",
-    duration: "Tot u de browsergegevens wist",
+    purpose: "De laatste producten tonen die u tijdens uw bezoek hebt bekeken",
+    duration: "Gewist zodra u het tabblad sluit",
   },
   {
     name: "royal-cashmere-cookie-consent",

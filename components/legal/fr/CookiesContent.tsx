@@ -43,8 +43,8 @@ const STORAGE = [
   },
   {
     name: "rc-recently-viewed",
-    purpose: "Afficher les derniers produits que vous avez consultés",
-    duration: "Jusqu'à ce que vous vidiez les données du navigateur",
+    purpose: "Afficher les derniers produits que vous avez consultés pendant votre visite",
+    duration: "Effacé à la fermeture de l'onglet",
   },
   {
     name: "royal-cashmere-cookie-consent",
