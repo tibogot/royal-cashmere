@@ -54,12 +54,12 @@
   },
   "cookieBanner": {
     "title": "Cookies",
-    "textBeforeLinks": "Wij gebruiken enkel cookies die strikt noodzakelijk zijn voor de werking van de site (winkelmandje, klantenaccount en beveiliging). Door verder te surfen, aanvaardt u het gebruik ervan. Raadpleeg ons",
+    "textBeforeLinks": "Deze site gebruikt enkel cookies die nodig zijn voor de werking ervan (winkelmandje, klantenaccount, taal). Geen advertentiecookies en geen cookies voor bezoekersmeting. Meer weten? Raadpleeg ons",
     "cookiePolicyLink": "cookiebeleid",
     "betweenLinks": "en ons",
     "privacyPolicyLink": "privacybeleid",
     "textAfterLinks": ".",
-    "accept": "Aanvaarden",
+    "accept": "Begrepen",
     "learnMore": "Meer informatie"
   },
   "breadcrumbs": {

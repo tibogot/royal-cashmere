@@ -54,12 +54,12 @@
   },
   "cookieBanner": {
     "title": "Cookies",
-    "textBeforeLinks": "Nous utilisons des cookies strictement nécessaires au fonctionnement du site (panier, compte client et sécurité). En continuant votre navigation, vous acceptez leur utilisation. Consultez notre",
+    "textBeforeLinks": "Ce site utilise uniquement les cookies nécessaires à son fonctionnement (panier, compte client, langue). Aucun cookie publicitaire ni de mesure d'audience. Pour en savoir plus, consultez notre",
     "cookiePolicyLink": "politique relative aux cookies",
     "betweenLinks": "et notre",
     "privacyPolicyLink": "politique de confidentialité",
     "textAfterLinks": ".",
-    "accept": "Accepter",
+    "accept": "J'ai compris",
     "learnMore": "En savoir plus"
   },
   "breadcrumbs": {

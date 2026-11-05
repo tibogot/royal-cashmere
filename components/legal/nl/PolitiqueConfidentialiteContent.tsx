@@ -128,7 +128,7 @@ export default function PolitiqueConfidentialiteContent() {
       <LegalSection title="5. Bewaartermijnen">
         <LegalList
           items={[
-            "Bestel- en facturatiegegevens: bewaard gedurende de wettelijke termijn die geldt op boekhoudkundig en fiscaal vlak (in België doorgaans 7 jaar).",
+            "Bestel- en facturatiegegevens: bewaard gedurende 10 jaar vanaf 1 januari na de verrichting, de wettelijke termijn die in België geldt voor boekhoudkundige en fiscale stukken.",
             "Gegevens van uw klantaccount: bewaard zolang het account actief is, en daarna gearchiveerd of verwijderd overeenkomstig onze wettelijke verplichtingen.",
             "Contactgegevens: bewaard zolang nodig is voor de behandeling van uw aanvraag, en daarna gearchiveerd indien een geschil mogelijk is.",
             "Technische gegevens en cookies: volgens de termijnen vermeld in ons cookiebeleid.",

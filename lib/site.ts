@@ -30,7 +30,7 @@ export const siteConfig = {
     mediation: {
       name: "Service de Médiation pour le Consommateur",
       website: "https://www.mediationconsommateur.be",
-      email: "info@mediationconsommateur.be",
+      email: "contact@mediationconsommateur.be",
     },
     dataProtectionAuthority: {
       name: "Autorité de protection des données (APD)",

@@ -3,17 +3,89 @@ import LegalPage, {
   LegalParagraph,
   LegalSection,
 } from "@/components/LegalPage";
-import {
-  getCompanyAddress,
-  getLegalIdentifiers,
-  legalLastUpdated,
-} from "@/lib/legal";
+import { legalLastUpdated } from "@/lib/legal";
 import { routes } from "@/lib/routes";
 import { siteConfig } from "@/lib/site";
 import Link from "@/components/LocaleLink";
 
+const cellHead =
+  "py-3 pr-4 font-serif uppercase tracking-wide text-xs text-black/50";
+const cell = "py-3 pr-4 align-top";
+
+const COOKIES = [
+  {
+    name: "shopify_cart_id",
+    purpose: "Mémoriser votre panier d'achat",
+    duration: "14 jours",
+  },
+  {
+    name: "shopify_customer_session",
+    purpose: "Vous garder connecté à votre compte client",
+    duration: "30 jours",
+  },
+  {
+    name: "shopify_oauth_state, shopify_oauth_nonce, shopify_oauth_code_verifier, shopify_oauth_return_to",
+    purpose: "Sécuriser la connexion à votre compte client",
+    duration: "10 minutes",
+  },
+  {
+    name: "royal-cashmere-locale",
+    purpose: "Retenir la langue que vous avez choisie",
+    duration: "1 an",
+  },
+];
+
+const STORAGE = [
+  {
+    name: "royal-cashmere-wishlist",
+    purpose: "Conserver les articles que vous ajoutez à vos favoris",
+    duration: "Jusqu'à ce que vous les retiriez",
+  },
+  {
+    name: "rc-recently-viewed",
+    purpose: "Afficher les derniers produits que vous avez consultés",
+    duration: "Jusqu'à ce que vous vidiez les données du navigateur",
+  },
+  {
+    name: "royal-cashmere-cookie-consent",
+    purpose: "Retenir que vous avez vu ce bandeau d'information",
+    duration: "Jusqu'à ce que vous vidiez les données du navigateur",
+  },
+];
+
+function StorageTable({
+  rows,
+  firstColumn,
+}: {
+  rows: { name: string; purpose: string; duration: string }[];
+  firstColumn: string;
+}) {
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full min-w-lg border-collapse text-left font-serif text-sm text-black/80 md:text-base">
+        <thead>
+          <tr className="border-b border-black/20">
+            <th className={cellHead}>{firstColumn}</th>
+            <th className={cellHead}>Finalité</th>
+            <th className={cellHead}>Durée</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.name} className="border-b border-black/10">
+              <td className={`${cell} break-all`}>{row.name}</td>
+              <td className={cell}>{row.purpose}</td>
+              <td className={cell}>{row.duration}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function CookiesContent() {
-  const { companyName } = siteConfig.legal;
+  const { companyName, dataProtectionAuthority } = siteConfig.legal;
   const { email } = siteConfig.contact;
 
   return (
@@ -23,155 +95,134 @@ export default function CookiesContent() {
       lastUpdated={legalLastUpdated}
     >
       <LegalParagraph>
-        La présente politique explique comment {companyName} utilise des cookies
-        et technologies similaires sur le site{" "}
+        La présente politique explique quels cookies et technologies similaires{" "}
+        {companyName} utilise sur le site{" "}
         <Link
           href={siteConfig.url}
           className="underline underline-offset-2 transition-opacity hover:opacity-60"
         >
           {siteConfig.url.replace(/^https?:\/\//, "")}
         </Link>
-        , conformément à la loi belge du 13 juin 2005 relative aux
-        communications électroniques et au Règlement (UE) 2016/679 (RGPD).
+        , conformément à l&apos;article 10/2 de la loi belge du 30 juillet 2018
+        relative à la protection des personnes physiques à l&apos;égard des
+        traitements de données à caractère personnel et au Règlement (UE)
+        2016/679 (RGPD).
       </LegalParagraph>
 
       <LegalSection title="1. Qu'est-ce qu'un cookie ?">
         <LegalParagraph>
-          Un cookie est un petit fichier texte déposé sur votre terminal
-          (ordinateur, tablette, smartphone) lors de la consultation d&apos;un
-          site internet. Il permet au site de mémoriser certaines informations
-          pendant une durée limitée.
+          Un cookie est un petit fichier texte déposé sur votre appareil
+          (ordinateur, tablette, smartphone) lorsque vous consultez un site. Le
+          site peut aussi enregistrer des informations directement dans votre
+          navigateur (« stockage local »). La loi traite ces deux techniques de
+          la même façon ; nous les appelons ici « cookies ».
         </LegalParagraph>
       </LegalSection>
 
-      <LegalSection title="2. Cookies utilisés sur ce site">
+      <LegalSection title="2. Ce que nous n'utilisons pas">
         <LegalParagraph>
-          Nous utilisons uniquement des cookies strictement nécessaires au
-          fonctionnement du site et à la fourniture des services que vous
-          demandez. À ce jour, aucun cookie publicitaire ou de mesure
-          d&apos;audience tiers n&apos;est déployé sur ce site.
-        </LegalParagraph>
-
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-lg border-collapse text-left font-serif text-sm text-black/80 md:text-base">
-            <thead>
-              <tr className="border-b border-black/20">
-                <th className="py-3 pr-4 font-serif uppercase tracking-wide text-xs text-black/50">
-                  Cookie
-                </th>
-                <th className="py-3 pr-4 font-serif uppercase tracking-wide text-xs text-black/50">
-                  Finalité
-                </th>
-                <th className="py-3 pr-4 font-serif uppercase tracking-wide text-xs text-black/50">
-                  Durée
-                </th>
-                <th className="py-3 font-serif uppercase tracking-wide text-xs text-black/50">
-                  Type
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-black/10">
-                <td className="py-3 pr-4 align-top">shopify_cart_id</td>
-                <td className="py-3 pr-4 align-top">
-                  Mémorisation de votre panier d&apos;achat
-                </td>
-                <td className="py-3 pr-4 align-top">14 jours</td>
-                <td className="py-3 align-top">Strictement nécessaire</td>
-              </tr>
-              <tr className="border-b border-black/10">
-                <td className="py-3 pr-4 align-top">
-                  shopify_customer_session
-                </td>
-                <td className="py-3 pr-4 align-top">
-                  Maintien de votre session de compte client
-                </td>
-                <td className="py-3 pr-4 align-top">Session</td>
-                <td className="py-3 align-top">Strictement nécessaire</td>
-              </tr>
-              <tr className="border-b border-black/10">
-                <td className="py-3 pr-4 align-top">
-                  shopify_oauth_state, shopify_oauth_nonce,
-                  shopify_oauth_code_verifier, shopify_oauth_return_to
-                </td>
-                <td className="py-3 pr-4 align-top">
-                  Sécurisation de la connexion à votre compte client
-                </td>
-                <td className="py-3 pr-4 align-top">10 minutes</td>
-                <td className="py-3 align-top">Strictement nécessaire</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <LegalParagraph>
-          Lors du paiement, vous êtes redirigé vers la page de paiement
-          sécurisée de Shopify, qui peut déposer ses propres cookies nécessaires
-          au traitement de la transaction.
+          Ce site n&apos;utilise aucun cookie publicitaire, aucun outil de
+          mesure d&apos;audience (comme Google Analytics), aucun bouton de
+          réseau social intégré et aucun traceur d&apos;un tiers. Vos données
+          de navigation ne sont ni vendues ni partagées à des fins
+          publicitaires.
         </LegalParagraph>
       </LegalSection>
 
-      <LegalSection title="3. Base légale">
+      <LegalSection title="3. Cookies déposés par ce site">
         <LegalParagraph>
-          Les cookies strictement nécessaires sont déposés sur la base de
-          l&apos;intérêt légitime de {companyName} et/ou de la nécessité
-          d&apos;exécuter le contrat (gestion du panier, connexion au compte,
-          finalisation de commande), conformément à la réglementation
-          applicable. Ils ne requièrent pas votre consentement préalable.
+          Ces cookies sont nécessaires pour fournir le service que vous
+          demandez : panier, connexion à votre compte, langue choisie.
+        </LegalParagraph>
+        <StorageTable rows={COOKIES} firstColumn="Cookie" />
+      </LegalSection>
+
+      <LegalSection title="4. Informations enregistrées dans votre navigateur">
+        <LegalParagraph>
+          Ces informations restent sur votre appareil : elles ne nous sont pas
+          transmises.
+        </LegalParagraph>
+        <StorageTable rows={STORAGE} firstColumn="Nom" />
+      </LegalSection>
+
+      <LegalSection title="5. Paiement">
+        <LegalParagraph>
+          Au moment de payer, vous êtes redirigé vers la page de paiement
+          sécurisée de Shopify. Shopify y dépose ses propres cookies, nécessaires
+          à la transaction et à la prévention de la fraude. Ils sont décrits dans
+          la{" "}
+          <a
+            href="https://www.shopify.com/legal/cookies"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            politique cookies de Shopify
+          </a>
+          .
         </LegalParagraph>
       </LegalSection>
 
-      <LegalSection title="4. Gestion des cookies">
+      <LegalSection title="6. Base légale et consentement">
         <LegalParagraph>
-          Vous pouvez configurer votre navigateur pour refuser tout ou partie
-          des cookies, ou pour être averti avant leur dépôt. Les modalités
-          varient selon les navigateurs :
+          La loi autorise sans consentement préalable les cookies strictement
+          nécessaires pour fournir un service que vous avez expressément
+          demandé. Nous n&apos;utilisons que ce type de cookies : c&apos;est
+          pourquoi le site ne vous demande pas d&apos;accepter ou de refuser des
+          cookies, et vous informe simplement par un bandeau.
+        </LegalParagraph>
+        <LegalParagraph>
+          Si nous ajoutions un jour des cookies de mesure d&apos;audience ou de
+          publicité, ils ne seraient déposés qu&apos;après votre accord
+          explicite, que vous pourriez refuser aussi facilement qu&apos;accepter
+          et retirer à tout moment. Cette page serait mise à jour avant.
+        </LegalParagraph>
+      </LegalSection>
+
+      <LegalSection title="7. Supprimer ou bloquer les cookies">
+        <LegalParagraph>
+          Vous pouvez supprimer les cookies et les données enregistrées, ou les
+          bloquer, dans les réglages de votre navigateur :
         </LegalParagraph>
         <LegalList
           items={[
-            <span key="chrome">
-              Chrome : Paramètres → Confidentialité et sécurité → Cookies
-            </span>,
-            <span key="firefox">
-              Firefox : Paramètres → Vie privée et sécurité → Cookies
-            </span>,
-            <span key="safari">
-              Safari : Réglages → Confidentialité → Cookies
-            </span>,
-            <span key="edge">
-              Edge : Paramètres → Cookies et autorisations de site
-            </span>,
+            "Chrome : Paramètres → Confidentialité et sécurité → Cookies tiers / Supprimer les données de navigation",
+            "Firefox : Paramètres → Vie privée et sécurité → Cookies et données de sites",
+            "Safari : Réglages → Confidentialité → Gérer les données de sites web",
+            "Edge : Paramètres → Cookies et autorisations de site",
           ]}
         />
         <LegalParagraph>
-          Le refus des cookies strictement nécessaires peut empêcher
-          l&apos;utilisation de certaines fonctionnalités du site, notamment
-          l&apos;ajout d&apos;articles au panier ou la connexion à votre compte.
+          Si vous bloquez ces cookies, certaines fonctions ne marcheront plus :
+          le panier, la connexion à votre compte, les favoris.
         </LegalParagraph>
       </LegalSection>
 
-      <LegalSection title="5. Données personnelles">
+      <LegalSection title="8. Vos droits et contact">
         <LegalParagraph>
-          Pour en savoir plus sur le traitement de vos données personnelles,
-          consultez notre{" "}
+          Pour toute question sur les cookies, écrivez-nous à{" "}
+          <a
+            href={`mailto:${email}`}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            {email}
+          </a>
+          . Vos droits sur vos données personnelles sont décrits dans notre{" "}
           <Link
             href={routes.privacy}
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             politique de confidentialité
           </Link>
-          .
-        </LegalParagraph>
-      </LegalSection>
-
-      <LegalSection title="6. Contact">
-        <LegalParagraph>
-          Pour toute question relative aux cookies, contactez-nous à{" "}
+          . Vous pouvez aussi introduire une plainte auprès de l&apos;
+          {dataProtectionAuthority.name} :{" "}
           <a
-            href={`mailto:${email}`}
+            href={dataProtectionAuthority.website}
+            target="_blank"
+            rel="noopener noreferrer"
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
-            {email}
+            {dataProtectionAuthority.website.replace(/^https?:\/\//, "")}
           </a>
           .
         </LegalParagraph>

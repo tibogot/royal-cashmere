@@ -123,7 +123,7 @@ export default function PolitiqueConfidentialiteContent() {
       <LegalSection title="5. Retention periods">
         <LegalList
           items={[
-            "Order and billing data: kept for the statutory period applicable to accounting and tax matters (generally 7 years in Belgium).",
+            "Order and billing data: kept for 10 years from 1 January following the transaction, the statutory period applicable in Belgium to accounting and tax records.",
             "Customer account data: kept for as long as the account is active, then archived or deleted in accordance with our legal obligations.",
             "Contact data: kept for as long as necessary to deal with your request, then archived if a dispute is possible.",
             "Technical data and cookies: for the periods stated in our cookie policy.",

@@ -122,7 +122,7 @@ export default function PolitiqueConfidentialiteContent() {
       <LegalSection title="5. Durées de conservation">
         <LegalList
           items={[
-            "Données de commande et de facturation : conservées pendant la durée légale applicable en matière comptable et fiscale (généralement 7 ans en Belgique).",
+            "Données de commande et de facturation : conservées 10 ans à compter du 1er janvier qui suit l'opération, durée légale applicable en Belgique aux documents comptables et fiscaux.",
             "Données de compte client : conservées tant que le compte est actif, puis archivées ou supprimées conformément à nos obligations légales.",
             "Données de contact : conservées le temps nécessaire au traitement de votre demande, puis archivées si un litige est possible.",
             "Données techniques et cookies : selon les durées indiquées dans notre politique cookies.",

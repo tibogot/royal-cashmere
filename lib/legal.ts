@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { siteConfig } from "@/lib/site";
 
 /** When the legal texts last changed, shown dated in each page's language. */
-export const legalLastUpdated = "2026-07-07";
+export const legalLastUpdated = "2026-11-05";
 
 export function formatEnterpriseNumber(number: string) {
   const digits = number.replace(/\D/g, "");

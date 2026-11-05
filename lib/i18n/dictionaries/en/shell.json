@@ -54,12 +54,12 @@
   },
   "cookieBanner": {
     "title": "Cookies",
-    "textBeforeLinks": "We only use cookies that are strictly necessary for the site to work (shopping bag, customer account and security). By continuing to browse, you accept their use. Please see our",
+    "textBeforeLinks": "This site only uses cookies that are necessary for it to work (shopping bag, customer account, language). No advertising or analytics cookies. To find out more, please see our",
     "cookiePolicyLink": "cookie policy",
     "betweenLinks": "and our",
     "privacyPolicyLink": "privacy policy",
     "textAfterLinks": ".",
-    "accept": "Accept",
+    "accept": "Got it",
     "learnMore": "Learn more"
   },
   "breadcrumbs": {
