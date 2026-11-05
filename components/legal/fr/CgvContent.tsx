@@ -175,9 +175,23 @@ export default function CgvContent() {
           concerne pas les achats faits en boutique.
         </LegalParagraph>
         <LegalParagraph>
-          Pour se rétracter, le client informe {companyName} de sa décision
-          avant la fin du délai, par une déclaration claire envoyée par e-mail
-          à{" "}
+          Le plus simple pour se rétracter est d&apos;utiliser la fonction en
+          ligne{" "}
+          <Link
+            href={routes.withdrawal}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            « Renoncer au contrat ici »
+          </Link>
+          , accessible en bas de chaque page pendant tout le délai de
+          rétractation. Le client y remplit sa déclaration puis la confirme ;
+          il reçoit aussitôt par e-mail un accusé de réception reprenant le
+          contenu de sa déclaration ainsi que la date et l&apos;heure de son
+          envoi.
+        </LegalParagraph>
+        <LegalParagraph>
+          Le client peut aussi informer {companyName} de sa décision avant la
+          fin du délai, par une déclaration claire envoyée par e-mail à{" "}
           <a
             href={`mailto:${email}`}
             className="underline underline-offset-2 transition-opacity hover:opacity-60"

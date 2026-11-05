@@ -126,5 +126,58 @@
       "cachemire": "Cashmere",
       "maille": "Knitwear"
     }
+  },
+  "withdrawal": {
+    "metaTitle": "Withdraw from your contract",
+    "metaDescription": "Withdraw online from a Royal Cashmere purchase within 14 days of receiving your order.",
+    "title": "Withdraw from your contract",
+    "intro": [
+      "Bought online and changed your mind? You have 14 days from receiving your order to withdraw, without giving any reason.",
+      "Fill in the form, check it, then confirm. You will immediately receive an acknowledgement by email. Then send the items back within 14 days, at your own cost. We will refund you no later than 14 days after your withdrawal."
+    ],
+    "termsBefore": "The full conditions are in Article 7 of our",
+    "termsLink": "terms and conditions of sale",
+    "errors": {
+      "notConfigured": "The online form is temporarily unavailable. Please send your withdrawal by email to {email}: it is just as valid.",
+      "sendFailed": "Sending failed. Please try again, or send your withdrawal by email to {email}.",
+      "generic": "Something went wrong. Please try again.",
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "orderNumber": "Please enter your order number. You will find it in your order confirmation email."
+    },
+    "ackEmail": {
+      "subject": "Acknowledgement of your withdrawal – order {orderNumber}",
+      "greeting": "Dear {name},",
+      "received": "We received your withdrawal on {submittedAt}. Here is what it says:",
+      "returnGoods": "Please send the items back within 14 days to the following address: {address}. Return postage is at your own cost.",
+      "refund": "We will refund you no later than 14 days after the date of your withdrawal, using the payment method you used for the order. We may wait until we have received the items, or proof that you have sent them, before refunding.",
+      "keep": "Please keep this email: it is proof of the date of your withdrawal.",
+      "signature": "The Royal Cashmere team"
+    }
+  },
+  "withdrawalForm": {
+    "statement": "I hereby give notice that I withdraw from my contract of sale of the following goods.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Full name *",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Email used for the order *",
+    "orderNumberLabel": "Order number",
+    "orderNumberPlaceholder": "Order number *",
+    "orderedOnLabel": "Ordered on",
+    "receivedOnLabel": "Received on",
+    "itemsLabel": "Items",
+    "itemsPlaceholder": "Items concerned (leave blank for the whole order)",
+    "wholeOrder": "The whole order",
+    "notGiven": "Not given",
+    "companyLabel": "Company",
+    "continue": "Continue",
+    "reviewTitle": "Check your withdrawal",
+    "reviewIntro": "Nothing is sent until you confirm.",
+    "edit": "Edit",
+    "confirm": "Confirm withdrawal",
+    "sending": "Sending…",
+    "sentTitle": "Your withdrawal has been recorded",
+    "sent": "We received it on {submittedAt}. An acknowledgement has been sent to {email}.",
+    "sentReturn": "Please send the items back within 14 days to the following address: {address}."
   }
 }

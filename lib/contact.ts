@@ -21,10 +21,6 @@ export type ContactFormFields = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function isContactEmailConfigured() {
-  return Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL);
-}
-
 export function parseContactFormData(formData: FormData): ContactFormFields {
   return {
     name: String(formData.get("name") ?? "").trim(),

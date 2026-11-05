@@ -22,6 +22,7 @@ export const routes = {
   privacy: "/privacy-policy",
   terms: "/terms",
   cookies: "/cookies",
+  withdrawal: "/withdrawal",
   collectionByHandle: (handle: string) => `/collection/${handle}`,
   journalArticle: (slug: string) => `/journal/${slug}`,
   product: (handle: string, options?: { color?: string }) => {

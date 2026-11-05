@@ -173,9 +173,23 @@ export default function CgvContent() {
           purchases made in the shop.
         </LegalParagraph>
         <LegalParagraph>
-          To withdraw, the customer informs {companyName} of their decision
-          before the period expires, by means of a clear statement sent by
-          email to{" "}
+          The easiest way to withdraw is the online{" "}
+          <Link
+            href={routes.withdrawal}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            &ldquo;Withdraw from contract here&rdquo;
+          </Link>{" "}
+          function, available at the bottom of every page throughout the
+          withdrawal period. The customer fills in their statement there and
+          confirms it, and immediately receives an acknowledgement by email
+          giving the content of the statement and the date and time it was
+          sent.
+        </LegalParagraph>
+        <LegalParagraph>
+          The customer may also inform {companyName} of their decision before
+          the period expires, by means of a clear statement sent by email
+          to{" "}
           <a
             href={`mailto:${email}`}
             className="underline underline-offset-2 transition-opacity hover:opacity-60"

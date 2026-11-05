@@ -184,8 +184,22 @@ export default function CgvContent() {
           laatste pakket. Dit recht geldt niet voor aankopen in de winkel.
         </LegalParagraph>
         <LegalParagraph>
-          Om te herroepen, brengt de klant {companyName} vóór het verstrijken
-          van de termijn op de hoogte van zijn beslissing, door middel van een
+          De eenvoudigste manier om te herroepen is de onlinefunctie{" "}
+          <Link
+            href={routes.withdrawal}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            &lsquo;Hier de overeenkomst herroepen&rsquo;
+          </Link>
+          , onderaan elke pagina beschikbaar gedurende de hele
+          herroepingstermijn. De klant vult daar zijn verklaring in en
+          bevestigt ze; hij ontvangt meteen per e-mail een ontvangstbevestiging
+          met de inhoud van zijn verklaring en de datum en het uur van
+          verzending.
+        </LegalParagraph>
+        <LegalParagraph>
+          De klant kan {companyName} ook vóór het verstrijken van de termijn op
+          de hoogte brengen van zijn beslissing, door middel van een
           ondubbelzinnige verklaring per e-mail aan{" "}
           <a
             href={`mailto:${email}`}

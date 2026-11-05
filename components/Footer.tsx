@@ -33,6 +33,7 @@ function getLegalLinks({ footer }: FooterCopy) {
     { label: footer.privacyPolicy, href: routes.privacy },
     { label: footer.terms, href: routes.terms },
     { label: footer.cookies, href: routes.cookies },
+    { label: footer.withdrawal, href: routes.withdrawal },
   ];
 }
 
