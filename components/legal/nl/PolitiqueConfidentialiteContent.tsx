@@ -131,6 +131,7 @@ export default function PolitiqueConfidentialiteContent() {
             "Bestel- en facturatiegegevens: bewaard gedurende 10 jaar vanaf 1 januari na de verrichting, de wettelijke termijn die in België geldt voor boekhoudkundige en fiscale stukken.",
             "Gegevens van uw klantaccount: bewaard zolang het account actief is, en daarna gearchiveerd of verwijderd overeenkomstig onze wettelijke verplichtingen.",
             "Contactgegevens: bewaard zolang nodig is voor de behandeling van uw aanvraag, en daarna gearchiveerd indien een geschil mogelijk is.",
+            "Inschrijving op de nieuwsbrief: uw e-mailadres wordt bewaard tot u zich uitschrijft, wat op elk moment kan via elke e-mail.",
             "Technische gegevens en cookies: volgens de termijnen vermeld in ons cookiebeleid.",
           ]}
         />

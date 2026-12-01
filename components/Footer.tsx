@@ -3,9 +3,11 @@ import FooterSearchLink from "@/components/FooterSearchLink";
 import HomeLogoLink from "@/components/HomeLogoLink";
 import Image from "next/image";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import Link from "@/components/LocaleLink";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
+import { isAdminApiConfigured } from "@/lib/shopify/admin";
 import { siteConfig } from "@/lib/site";
 
 const footerLinkClassName =
@@ -133,6 +135,13 @@ export default function Footer({ dictionary }: { dictionary: FooterCopy }) {
           </div>
         </div>
       </div>
+
+      {/* Hidden until the Shopify Admin app is set up — see lib/shopify/admin.ts. */}
+      {isAdminApiConfigured() ? (
+        <div className="mt-16 md:mt-20">
+          <NewsletterSignup />
+        </div>
+      ) : null}
 
       <HomeLogoLink
         aria-label={nav.homeAriaLabel}

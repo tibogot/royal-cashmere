@@ -225,5 +225,20 @@
       "description": "Politique relative aux cookies de Royal Cashmere."
     },
     "lastUpdated": "Dernière mise à jour :"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "Nouveautés, conseils d'entretien et offres de la boutique.",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "Votre e-mail",
+    "submit": "S'inscrire",
+    "sending": "Envoi…",
+    "success": "Merci, vous êtes inscrit(e) à notre newsletter.",
+    "consentBefore": "En vous inscrivant, vous acceptez de recevoir nos e-mails. Vous pouvez vous désinscrire à tout moment, en un clic, depuis chaque e-mail. Voir notre",
+    "privacyLink": "politique de confidentialité",
+    "errors": {
+      "email": "Veuillez indiquer une adresse e-mail valide.",
+      "failed": "L'inscription a échoué. Veuillez réessayer plus tard."
+    }
   }
 }

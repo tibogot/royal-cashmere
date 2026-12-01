@@ -13,4 +13,5 @@ export const shellClientSections = [
   "breadcrumbs",
   "languageSwitcher",
   "catalog",
+  "newsletter",
 ] as const;

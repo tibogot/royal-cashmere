@@ -225,5 +225,20 @@
       "description": "Royal Cashmere cookie policy."
     },
     "lastUpdated": "Last updated:"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "New arrivals, care tips and offers from the shop.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Your email",
+    "submit": "Sign up",
+    "sending": "Sending…",
+    "success": "Thank you, you are now subscribed to our newsletter.",
+    "consentBefore": "By signing up, you agree to receive our emails. You can unsubscribe at any time with one click from any email. See our",
+    "privacyLink": "privacy policy",
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "failed": "Sign-up failed. Please try again later."
+    }
   }
 }

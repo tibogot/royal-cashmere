@@ -125,6 +125,7 @@ export default function PolitiqueConfidentialiteContent() {
             "Données de commande et de facturation : conservées 10 ans à compter du 1er janvier qui suit l'opération, durée légale applicable en Belgique aux documents comptables et fiscaux.",
             "Données de compte client : conservées tant que le compte est actif, puis archivées ou supprimées conformément à nos obligations légales.",
             "Données de contact : conservées le temps nécessaire au traitement de votre demande, puis archivées si un litige est possible.",
+            "Inscription à la newsletter : votre adresse e-mail est conservée jusqu'à votre désinscription, possible à tout moment depuis chaque e-mail.",
             "Données techniques et cookies : selon les durées indiquées dans notre politique cookies.",
           ]}
         />

@@ -225,5 +225,20 @@
       "description": "Cookiebeleid van Royal Cashmere."
     },
     "lastUpdated": "Laatst bijgewerkt:"
+  },
+  "newsletter": {
+    "title": "Nieuwsbrief",
+    "text": "Nieuwigheden, onderhoudstips en aanbiedingen van de winkel.",
+    "emailLabel": "E-mailadres",
+    "emailPlaceholder": "Uw e-mailadres",
+    "submit": "Inschrijven",
+    "sending": "Bezig…",
+    "success": "Bedankt, u bent ingeschreven op onze nieuwsbrief.",
+    "consentBefore": "Door u in te schrijven, gaat u akkoord met het ontvangen van onze e-mails. U kunt zich op elk moment met één klik uitschrijven via elke e-mail. Zie ons",
+    "privacyLink": "privacybeleid",
+    "errors": {
+      "email": "Vul een geldig e-mailadres in.",
+      "failed": "De inschrijving is mislukt. Probeer het later opnieuw."
+    }
   }
 }
