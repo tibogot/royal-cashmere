@@ -14,10 +14,12 @@ export default function CookieConsent() {
   useEffect(() => {
     if (getCookieConsent()) return;
 
-    setVisible(true);
-    // Trigger the entrance transition on the next frame so the initial
-    // (hidden) state is committed before animating in.
-    const frame = requestAnimationFrame(() => setEntered(true));
+    // Mount the banner on one frame and start the entrance transition on the
+    // next, so the hidden state is committed before animating in.
+    let frame = requestAnimationFrame(() => {
+      setVisible(true);
+      frame = requestAnimationFrame(() => setEntered(true));
+    });
     return () => cancelAnimationFrame(frame);
   }, []);
 

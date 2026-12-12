@@ -15,7 +15,13 @@ import {
   prefetchProductsByHandlesKey,
   subscribeProductsByHandles,
 } from "@/lib/products-by-handles-store";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+const EMPTY_KEY = "__empty__";
+
+function subscribeNoop() {
+  return () => {};
+}
 
 type RecentlyViewedProductsProps = {
   currentHandle: string;
@@ -42,16 +48,24 @@ export default function RecentlyViewedProducts({
   currentHandle,
 }: RecentlyViewedProductsProps) {
   const dict = useDictionary();
-  const [handlesKey, setHandlesKey] = useState("__empty__");
+  // The list lives in sessionStorage, so it is read only on the client; the
+  // server snapshot keeps the section hidden during SSR and hydration.
+  const handlesKey = useSyncExternalStore(
+    subscribeNoop,
+    () => {
+      const handles = getDisplayRecentlyViewedHandles(currentHandle);
+      return handles.length > 0 ? keyFromHandles(handles) : EMPTY_KEY;
+    },
+    () => EMPTY_KEY,
+  );
 
   useEffect(() => {
     addRecentlyViewed(currentHandle);
-    const key = keyFromHandles(
-      getDisplayRecentlyViewedHandles(currentHandle),
-    );
-    setHandlesKey(key);
-    prefetchProductsByHandlesKey(key);
   }, [currentHandle]);
+
+  useEffect(() => {
+    if (handlesKey !== EMPTY_KEY) prefetchProductsByHandlesKey(handlesKey);
+  }, [handlesKey]);
 
   const products = useSyncExternalStore(
     subscribeProductsByHandles,
@@ -65,7 +79,7 @@ export default function RecentlyViewedProducts({
     getServerProductsByHandlesHasFetched,
   );
 
-  if (handlesKey === "__empty__") return null;
+  if (handlesKey === EMPTY_KEY) return null;
 
   if (hasFetched && products.length === 0) return null;
 

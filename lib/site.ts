@@ -39,6 +39,9 @@ export const siteConfig = {
   },
   social: {
     facebook: "https://www.facebook.com/RoyalCashmere.be/",
+    /** Leave empty to hide the icon in the footer. */
+    instagram: "",
+    x: "",
   },
 } as const;
 

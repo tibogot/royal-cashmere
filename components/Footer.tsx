@@ -48,6 +48,7 @@ type SocialLink = {
   external?: boolean;
 };
 
+// An account left empty in siteConfig.social is not shown.
 const socialLinks: SocialLink[] = [
   {
     label: "Facebook",
@@ -57,15 +58,23 @@ const socialLinks: SocialLink[] = [
     height: 20,
     external: true,
   },
-  { label: "X", href: "#", src: "/brand/twitter.svg", width: 18, height: 17 },
+  {
+    label: "X",
+    href: siteConfig.social.x,
+    src: "/brand/twitter.svg",
+    width: 18,
+    height: 17,
+    external: true,
+  },
   {
     label: "Instagram",
-    href: "#",
+    href: siteConfig.social.instagram,
     src: "/brand/instagram.svg",
     width: 20,
     height: 20,
+    external: true,
   },
-];
+].filter((link) => link.href.trim() !== "");
 
 // A Server Component rendered by the layout, which hands it its copy.
 export default function Footer({ dictionary }: { dictionary: FooterCopy }) {
