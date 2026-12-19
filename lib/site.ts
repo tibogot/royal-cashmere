@@ -17,11 +17,15 @@ export const siteConfig = {
   legal: {
     companyName: "Royal Cashmere",
     /** Numéro d'entreprise BCE (10 chiffres) — obligatoire sur les mentions légales */
-    enterpriseNumber: "",
+    enterpriseNumber: "0832322752",
     /** Numéro de TVA belge (ex. BE0123456789) */
-    vatNumber: "",
-    /** Forme juridique (ex. « Entreprise individuelle », « SRL ») */
-    legalForm: "",
+    vatNumber: "BE0832322752",
+    /** Forme juridique, par langue : entreprise individuelle (personne physique) */
+    legalForm: {
+      fr: "entreprise individuelle de Bolormaa Ochirbat",
+      nl: "eenmanszaak van Bolormaa Ochirbat",
+      en: "sole proprietorship of Bolormaa Ochirbat",
+    },
     hosting: {
       provider: "Vercel Inc.",
       address: "440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",

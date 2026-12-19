@@ -18,7 +18,7 @@ const DPA_WEBSITE = "https://www.dataprotectionauthority.be";
 export default function PolitiqueConfidentialiteContent() {
   const { companyName } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber } = getLegalIdentifiers("en");
 
   return (
     <LegalPage

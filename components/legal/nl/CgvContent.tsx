@@ -23,7 +23,7 @@ const mediation = {
 export default function CgvContent() {
   const { companyName } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers("nl");
 
   return (
     <LegalPage

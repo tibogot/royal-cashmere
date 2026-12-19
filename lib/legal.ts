@@ -31,12 +31,12 @@ export function getRegisteredOfficeAddress(locale: Locale) {
   return getCompanyAddress(locale);
 }
 
-export function getLegalIdentifiers() {
+export function getLegalIdentifiers(locale: Locale) {
   const { enterpriseNumber, vatNumber, legalForm } = siteConfig.legal;
 
   return {
     enterpriseNumber: enterpriseNumber.trim() || null,
     vatNumber: vatNumber.trim() || null,
-    legalForm: legalForm.trim() || null,
+    legalForm: legalForm[locale].trim() || null,
   };
 }

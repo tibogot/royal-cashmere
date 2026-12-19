@@ -21,7 +21,7 @@ const dataProtectionAuthority = {
 export default function PolitiqueConfidentialiteContent() {
   const { companyName } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber } = getLegalIdentifiers("nl");
 
   return (
     <LegalPage

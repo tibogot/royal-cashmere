@@ -15,7 +15,7 @@ import Link from "@/components/LocaleLink";
 export default function PolitiqueConfidentialiteContent() {
   const { companyName, dataProtectionAuthority } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber } = getLegalIdentifiers("fr");
 
   return (
     <LegalPage

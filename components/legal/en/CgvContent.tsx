@@ -19,7 +19,7 @@ const MEDIATION_WEBSITE = "https://www.consumerombudsman.be/en";
 export default function CgvContent() {
   const { companyName, mediation } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers("en");
 
   return (
     <LegalPage
