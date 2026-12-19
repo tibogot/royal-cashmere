@@ -16,7 +16,7 @@ import { routes } from "@/lib/routes";
 export default function MentionsLegalesContent() {
   const { companyName, hosting } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers("fr");
 
   return (
     <LegalPage

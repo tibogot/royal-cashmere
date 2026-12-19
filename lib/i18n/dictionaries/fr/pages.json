@@ -92,7 +92,7 @@
       },
       {
         "question": "Proposez-vous la livraison en Europe ?",
-        "answer": "Oui, nous proposons la livraison en Europe. Les délais et frais de livraison sont indiqués lors du passage de commande. Vous pouvez également retirer vos achats directement dans notre boutique d'Uccle."
+        "answer": "Oui. La livraison coûte 6,95 € en Belgique et 14,95 € dans le reste de l'Europe. Elle est offerte dès 150 € d'achat. Vous pouvez aussi retirer gratuitement vos achats dans notre boutique d'Uccle."
       },
       {
         "question": "Puis-je retourner un produit s'il ne me convient pas ?",
@@ -126,5 +126,58 @@
       "cachemire": "Cachemire",
       "maille": "Maille"
     }
+  },
+  "withdrawal": {
+    "metaTitle": "Renoncer au contrat",
+    "metaDescription": "Rétractez-vous en ligne d'un achat Royal Cashmere dans les 14 jours suivant la réception de votre commande.",
+    "title": "Renoncer au contrat",
+    "intro": [
+      "Vous avez acheté en ligne et changé d'avis ? Vous avez 14 jours à compter de la réception de votre commande pour vous rétracter, sans avoir à vous justifier.",
+      "Remplissez le formulaire, vérifiez, puis confirmez. Vous recevez aussitôt un accusé de réception par e-mail. Renvoyez ensuite les articles dans les 14 jours, à vos frais. Nous vous remboursons au plus tard 14 jours après votre rétractation."
+    ],
+    "termsBefore": "Les conditions complètes figurent à l'article 7 de nos",
+    "termsLink": "conditions générales de vente",
+    "errors": {
+      "notConfigured": "Le formulaire en ligne est momentanément indisponible. Envoyez votre rétractation par e-mail à {email} : elle est tout aussi valable.",
+      "sendFailed": "L'envoi a échoué. Réessayez, ou envoyez votre rétractation par e-mail à {email}.",
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "name": "Veuillez indiquer votre nom.",
+      "email": "Veuillez indiquer une adresse e-mail valide.",
+      "orderNumber": "Veuillez indiquer votre numéro de commande. Il figure dans l'e-mail de confirmation de commande."
+    },
+    "ackEmail": {
+      "subject": "Accusé de réception de votre rétractation – commande {orderNumber}",
+      "greeting": "Bonjour {name},",
+      "received": "Nous avons bien reçu votre rétractation le {submittedAt}. En voici le contenu :",
+      "returnGoods": "Renvoyez les articles dans les 14 jours à l'adresse suivante : {address}. Les frais de retour sont à votre charge.",
+      "refund": "Nous vous rembourserons au plus tard 14 jours après la date de votre rétractation, par le moyen de paiement utilisé pour la commande. Nous pouvons attendre d'avoir reçu les articles, ou la preuve de leur envoi, avant de rembourser.",
+      "keep": "Conservez cet e-mail : il fait foi de la date de votre rétractation.",
+      "signature": "L'équipe Royal Cashmere"
+    }
+  },
+  "withdrawalForm": {
+    "statement": "Je vous notifie par la présente ma rétractation du contrat portant sur la vente des biens ci-dessous.",
+    "nameLabel": "Nom",
+    "namePlaceholder": "Nom et prénom *",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "E-mail utilisé pour la commande *",
+    "orderNumberLabel": "Numéro de commande",
+    "orderNumberPlaceholder": "Numéro de commande *",
+    "orderedOnLabel": "Commandé le",
+    "receivedOnLabel": "Reçu le",
+    "itemsLabel": "Articles",
+    "itemsPlaceholder": "Articles concernés (laissez vide pour toute la commande)",
+    "wholeOrder": "Toute la commande",
+    "notGiven": "Non précisé",
+    "companyLabel": "Entreprise",
+    "continue": "Continuer",
+    "reviewTitle": "Vérifiez votre rétractation",
+    "reviewIntro": "Rien n'est envoyé tant que vous n'avez pas confirmé.",
+    "edit": "Modifier",
+    "confirm": "Confirmer la rétractation",
+    "sending": "Envoi en cours…",
+    "sentTitle": "Votre rétractation est enregistrée",
+    "sent": "Nous l'avons reçue le {submittedAt}. Un accusé de réception a été envoyé à {email}.",
+    "sentReturn": "Renvoyez les articles dans les 14 jours à l'adresse suivante : {address}."
   }
 }

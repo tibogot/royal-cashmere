@@ -18,7 +18,7 @@ const DPA_WEBSITE = "https://www.dataprotectionauthority.be";
 export default function PolitiqueConfidentialiteContent() {
   const { companyName } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber } = getLegalIdentifiers("en");
 
   return (
     <LegalPage
@@ -123,9 +123,10 @@ export default function PolitiqueConfidentialiteContent() {
       <LegalSection title="5. Retention periods">
         <LegalList
           items={[
-            "Order and billing data: kept for the statutory period applicable to accounting and tax matters (generally 7 years in Belgium).",
+            "Order and billing data: kept for 10 years from 1 January following the transaction, the statutory period applicable in Belgium to accounting and tax records.",
             "Customer account data: kept for as long as the account is active, then archived or deleted in accordance with our legal obligations.",
             "Contact data: kept for as long as necessary to deal with your request, then archived if a dispute is possible.",
+            "Newsletter sign-up: your email address is kept until you unsubscribe, which you can do at any time from any email.",
             "Technical data and cookies: for the periods stated in our cookie policy.",
           ]}
         />

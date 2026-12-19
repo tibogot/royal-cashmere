@@ -33,7 +33,8 @@
     "legalNotice": "Wettelijke vermeldingen",
     "privacyPolicy": "Privacybeleid",
     "terms": "Algemene voorwaarden",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "withdrawal": "Hier de overeenkomst herroepen"
   },
   "search": {
     "dialogAriaLabel": "Zoeken",
@@ -54,12 +55,12 @@
   },
   "cookieBanner": {
     "title": "Cookies",
-    "textBeforeLinks": "Wij gebruiken enkel cookies die strikt noodzakelijk zijn voor de werking van de site (winkelmandje, klantenaccount en beveiliging). Door verder te surfen, aanvaardt u het gebruik ervan. Raadpleeg ons",
+    "textBeforeLinks": "Deze site gebruikt enkel cookies die nodig zijn voor de werking ervan (winkelmandje, klantenaccount, taal). Geen advertentiecookies en geen cookies voor bezoekersmeting. Meer weten? Raadpleeg ons",
     "cookiePolicyLink": "cookiebeleid",
     "betweenLinks": "en ons",
     "privacyPolicyLink": "privacybeleid",
     "textAfterLinks": ".",
-    "accept": "Aanvaarden",
+    "accept": "Begrepen",
     "learnMore": "Meer informatie"
   },
   "breadcrumbs": {
@@ -224,5 +225,20 @@
       "description": "Cookiebeleid van Royal Cashmere."
     },
     "lastUpdated": "Laatst bijgewerkt:"
+  },
+  "newsletter": {
+    "title": "Nieuwsbrief",
+    "text": "Nieuwigheden, onderhoudstips en aanbiedingen van de winkel.",
+    "emailLabel": "E-mailadres",
+    "emailPlaceholder": "Uw e-mailadres",
+    "submit": "Inschrijven",
+    "sending": "Bezig…",
+    "success": "Bedankt, u bent ingeschreven op onze nieuwsbrief.",
+    "consentBefore": "Door u in te schrijven, gaat u akkoord met het ontvangen van onze e-mails. U kunt zich op elk moment met één klik uitschrijven via elke e-mail. Zie ons",
+    "privacyLink": "privacybeleid",
+    "errors": {
+      "email": "Vul een geldig e-mailadres in.",
+      "failed": "De inschrijving is mislukt. Probeer het later opnieuw."
+    }
   }
 }

@@ -23,7 +23,7 @@ const mediation = {
 export default function CgvContent() {
   const { companyName } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers("nl");
 
   return (
     <LegalPage
@@ -157,77 +157,141 @@ export default function CgvContent() {
           ]}
         />
         <LegalParagraph>
-          De leveringstermijnen worden ter informatie meegedeeld. Een redelijke
-          vertraging kan geen aanleiding geven tot annulering van de bestelling
-          of tot schadevergoeding, behalve bij een kennelijke overschrijding en
-          na een ingebrekestelling die zonder gevolg is gebleven.
+          Tenzij bij de bestelling een andere termijn wordt vermeld, worden de
+          producten uiterlijk binnen 30 dagen na de sluiting van de
+          overeenkomst geleverd. Wordt deze termijn niet nageleefd, dan kan de
+          klant {companyName} verzoeken binnen een passende aanvullende termijn
+          te leveren. Gebeurt de levering niet binnen die aanvullende termijn,
+          dan kan de klant de overeenkomst beëindigen en krijgt hij alle
+          betaalde bedragen onverwijld terugbetaald.
         </LegalParagraph>
         <LegalParagraph>
-          De overdracht van het risico en van de eigendom vindt plaats bij de
-          daadwerkelijke levering van de producten aan de klant of aan de
-          vervoerder, volgens de toepasselijke voorwaarden.
+          Het risico van verlies of beschadiging van de producten gaat over op
+          de klant op het ogenblik dat hij, of een door hem aangewezen derde
+          die niet de vervoerder is, de producten fysiek in bezit neemt. Tot
+          dat ogenblik reizen de producten op risico van {companyName}.
         </LegalParagraph>
       </LegalSection>
 
       <LegalSection title="7. Herroepingsrecht">
         <LegalParagraph>
-          Overeenkomstig boek VI van het Belgische Wetboek van economisch recht
-          beschikt de consument over een termijn van 14 kalenderdagen vanaf de
-          dag van ontvangst van de goederen om zijn herroepingsrecht uit te
-          oefenen, zonder opgave van redenen en zonder kosten, met uitzondering
-          van de kosten voor het terugzenden.
+          Overeenkomstig boek VI van het Wetboek van economisch recht beschikt
+          de consument die online koopt over 14 kalenderdagen om de
+          overeenkomst te herroepen, zonder opgave van redenen. Deze termijn
+          loopt vanaf de dag waarop de consument, of een door hem aangewezen
+          derde, het product ontvangt. Wordt een bestelling in meerdere
+          pakketten geleverd, dan loopt de termijn vanaf de ontvangst van het
+          laatste pakket. Dit recht geldt niet voor aankopen in de winkel.
         </LegalParagraph>
         <LegalParagraph>
-          Om dit recht uit te oefenen, moet de klant {companyName} vóór het
-          verstrijken van de herroepingstermijn van zijn beslissing in kennis
-          stellen, per e-mail aan{" "}
+          De eenvoudigste manier om te herroepen is de onlinefunctie{" "}
+          <Link
+            href={routes.withdrawal}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            &lsquo;Hier de overeenkomst herroepen&rsquo;
+          </Link>
+          , onderaan elke pagina beschikbaar gedurende de hele
+          herroepingstermijn. De klant vult daar zijn verklaring in en
+          bevestigt ze; hij ontvangt meteen per e-mail een ontvangstbevestiging
+          met de inhoud van zijn verklaring en de datum en het uur van
+          verzending.
+        </LegalParagraph>
+        <LegalParagraph>
+          De klant kan {companyName} ook vóór het verstrijken van de termijn op
+          de hoogte brengen van zijn beslissing, door middel van een
+          ondubbelzinnige verklaring per e-mail aan{" "}
           <a
             href={`mailto:${email}`}
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             {email}
           </a>{" "}
-          of per brief aan het adres van de verkoper.
+          of per brief aan het adres vermeld in artikel 1. Hij kan daarvoor het
+          onderstaande modelformulier voor herroeping gebruiken, maar dat is
+          niet verplicht. {companyName} bevestigt de ontvangst van de
+          herroeping onverwijld per e-mail.
         </LegalParagraph>
         <LegalParagraph>
-          De producten moeten in hun oorspronkelijke staat worden teruggezonden,
-          ongedragen, ongewassen, met hun labels en originele verpakking intact,
-          binnen 14 dagen na de mededeling van de beslissing tot herroeping.{" "}
-          {companyName} behoudt zich het recht voor de terugbetaling te weigeren
-          indien de producten sporen van gebruik of beschadiging vertonen.
+          De klant zendt de producten uiterlijk 14 dagen na de mededeling van
+          zijn beslissing terug. De rechtstreekse kosten van het terugzenden
+          zijn voor zijn rekening. De klant mag het product hanteren zoals hij
+          dat in een winkel zou doen. Hij is enkel aansprakelijk voor de
+          waardevermindering van het product die het gevolg is van een andere
+          behandeling (bijvoorbeeld een artikel dat gedragen, gewassen of
+          beschadigd is); in dat geval kan {companyName} een bedrag dat met die
+          waardevermindering overeenstemt, van de terugbetaling aftrekken.
         </LegalParagraph>
         <LegalParagraph>
-          De terugbetaling van de betaalde bedragen, met inbegrip van de
-          eventuele oorspronkelijke kosten voor standaardlevering, gebeurt
-          uiterlijk binnen 14 dagen na ontvangst van de teruggezonden producten
-          of van het bewijs van verzending ervan, naargelang wat het eerst
-          plaatsvindt, met hetzelfde betaalmiddel als het middel dat voor de
-          bestelling werd gebruikt, tenzij anders overeengekomen.
+          {companyName} betaalt alle ontvangen bedragen terug, met inbegrip van
+          de oorspronkelijke leveringskosten, uiterlijk 14 dagen nadat zij van
+          de herroeping op de hoogte werd gebracht. Heeft de klant gekozen voor
+          een duurdere leveringswijze dan de aangeboden standaardlevering, dan
+          wordt de meerprijs niet terugbetaald. {companyName} mag wachten met
+          terugbetalen tot zij de producten heeft ontvangen, of tot de klant
+          heeft aangetoond dat hij ze heeft teruggezonden. De terugbetaling
+          gebeurt met hetzelfde betaalmiddel als dat van de bestelling, tenzij
+          de klant uitdrukkelijk met een ander betaalmiddel instemt, en zonder
+          kosten voor hem.
         </LegalParagraph>
         <LegalParagraph>
-          <strong>Uitzonderingen:</strong> overeenkomstig de wet geldt het
-          herroepingsrecht onder meer niet voor goederen die volgens de
-          specificaties van de consument zijn vervaardigd of duidelijk
-          gepersonaliseerd zijn, noch voor goederen die snel kunnen bederven,
-          noch voor goederen die na de levering werden ontzegeld en om redenen
-          van hygiëne of gezondheidsbescherming niet kunnen worden
-          teruggezonden.
+          <strong>Uitzondering:</strong> het herroepingsrecht geldt niet voor
+          producten die volgens de specificaties van de klant zijn vervaardigd
+          of duidelijk gepersonaliseerd zijn (bijvoorbeeld een borduursel met
+          zijn naam).
         </LegalParagraph>
+        <LegalParagraph>
+          <strong>Modelformulier voor herroeping</strong> (dit formulier enkel
+          invullen en terugzenden als u de overeenkomst wilt herroepen):
+        </LegalParagraph>
+        <div className="mt-4 border border-black/15 p-5 font-serif text-sm leading-relaxed text-black/80 md:text-base">
+          <p>
+            Aan {companyName}, {getCompanyAddress("nl")}, {email}:
+          </p>
+          <p className="mt-3">
+            Ik/Wij (*) deel/delen (*) u hierbij mede dat ik/wij (*) onze
+            overeenkomst betreffende de verkoop van de volgende goederen
+            herroep/herroepen (*):
+          </p>
+          <ul className="mt-3 space-y-1">
+            <li>— Besteld op (*) / Ontvangen op (*):</li>
+            <li>— Bestelnummer:</li>
+            <li>— Naam/Namen consument(en):</li>
+            <li>— Adres consument(en):</li>
+            <li>
+              — Handtekening van consument(en) (alleen wanneer dit formulier op
+              papier wordt ingediend):
+            </li>
+            <li>— Datum:</li>
+          </ul>
+          <p className="mt-3">(*) Doorhalen wat niet van toepassing is.</p>
+        </div>
       </LegalSection>
 
       <LegalSection title="8. Wettelijke garanties">
         <LegalParagraph>
-          Alle producten genieten de wettelijke garantie (conformiteitsgarantie)
-          bepaald in boek VI van het Belgische Wetboek van economisch recht (2
-          jaar vanaf de levering van het goed voor nieuwe goederen) en de
-          vrijwaring voor verborgen gebreken overeenkomstig het Belgische
-          Burgerlijk Wetboek.
+          Alle producten genieten de wettelijke conformiteitsgarantie bepaald
+          in de artikelen 1649bis en volgende van het oud Burgerlijk Wetboek.{" "}
+          {companyName} is aansprakelijk voor elk gebrek aan overeenstemming
+          dat bestaat bij de levering en dat zich manifesteert binnen 2 jaar na
+          die levering. Gedurende die 2 jaar wordt het gebrek vermoed te hebben
+          bestaan op het ogenblik van de levering, tenzij het tegendeel wordt
+          bewezen.
         </LegalParagraph>
         <LegalParagraph>
-          Bij een gebrek aan overeenstemming kan de consument het herstel of de
-          vervanging van het goed vragen. Indien dat niet mogelijk of
-          onevenredig is, kan hij een prijsvermindering of de ontbinding van de
-          koop vragen, onder de door de wet bepaalde voorwaarden.
+          De consument brengt {companyName} op de hoogte van het gebrek binnen
+          2 maanden na de ontdekking ervan. Hij kan kosteloos het herstel of de
+          vervanging van het product vragen. Zijn die onmogelijk of onevenredig,
+          of worden ze niet binnen een redelijke termijn uitgevoerd, dan kan hij
+          een prijsvermindering verkrijgen of, als het gebrek niet gering is,
+          de ontbinding van de koop en de terugbetaling.
+        </LegalParagraph>
+        <LegalParagraph>
+          Deze garantie komt bovenop de vrijwaring voor verborgen gebreken
+          bepaald in de artikelen 1641 en volgende van het oud Burgerlijk
+          Wetboek. Zij dekt geen normale slijtage, noch schade die te wijten is
+          aan onderhoud dat niet overeenstemt met de instructies op het
+          etiket.
         </LegalParagraph>
       </LegalSection>
 
@@ -266,19 +330,6 @@ export default function CgvContent() {
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             {mediation.email}
-          </a>
-          .
-        </LegalParagraph>
-        <LegalParagraph>
-          De consument kan ook gebruikmaken van het Europese platform voor
-          onlinegeschillenbeslechting:{" "}
-          <a
-            href="https://ec.europa.eu/consumers/odr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 transition-opacity hover:opacity-60"
-          >
-            ec.europa.eu/consumers/odr
           </a>
           .
         </LegalParagraph>

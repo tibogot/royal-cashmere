@@ -41,14 +41,21 @@ export default function SearchPanel({ open, onClose }: SearchPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const tweenRef = useRef<gsap.core.Timeline | null>(null);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<ShopifyProduct[]>([]);
-  const [total, setTotal] = useState(0);
-  const [isSearching, setIsSearching] = useState(false);
+  // Results are stored with the query they answer, so stale results are never
+  // shown and "searching" is derived instead of set from an effect.
+  const [liveResult, setLiveResult] = useState<
+    (SearchResponse & { key: string }) | null
+  >(null);
   const [isVisible, setIsVisible] = useState(false);
   const mounted = useMounted();
 
   const trimmedQuery = query.trim();
   const showLiveSearch = trimmedQuery.length >= MIN_QUERY_LENGTH;
+  const searchKey = `${locale}:${trimmedQuery}`;
+  const hasResult = liveResult?.key === searchKey;
+  const results = hasResult ? liveResult.products : [];
+  const total = hasResult ? liveResult.total : 0;
+  const isSearching = showLiveSearch && !hasResult;
 
   // Keep the panel mounted while open (and during the close animation, which
   // resets isVisible on completion). Adjusting state during render is preferred
@@ -59,14 +66,13 @@ export default function SearchPanel({ open, onClose }: SearchPanelProps) {
 
   useOverlayScrollLock(isVisible);
 
-  useEffect(() => {
-    if (!open) {
-      setQuery("");
-      setResults([]);
-      setTotal(0);
-      setIsSearching(false);
-    }
-  }, [open]);
+  // Clear the search when the panel closes (state adjusted during render,
+  // like isVisible above).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (!open) setQuery("");
+  }
 
   useEffect(() => {
     if (!isVisible) return;
@@ -151,14 +157,7 @@ export default function SearchPanel({ open, onClose }: SearchPanelProps) {
   }, [isVisible, onClose]);
 
   useEffect(() => {
-    if (!showLiveSearch) {
-      setResults([]);
-      setTotal(0);
-      setIsSearching(false);
-      return;
-    }
-
-    setIsSearching(true);
+    if (!showLiveSearch) return;
 
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
@@ -173,19 +172,13 @@ export default function SearchPanel({ open, onClose }: SearchPanelProps) {
         }
 
         const data = (await response.json()) as SearchResponse;
-        setResults(data.products);
-        setTotal(data.total);
+        setLiveResult({ key: searchKey, ...data });
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
           return;
         }
 
-        setResults([]);
-        setTotal(0);
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsSearching(false);
-        }
+        setLiveResult({ key: searchKey, products: [], total: 0 });
       }
     }, SEARCH_DEBOUNCE_MS);
 
@@ -193,7 +186,7 @@ export default function SearchPanel({ open, onClose }: SearchPanelProps) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [showLiveSearch, trimmedQuery, locale]);
+  }, [showLiveSearch, trimmedQuery, locale, searchKey]);
 
   const navigateToAllResults = () => {
     onClose();

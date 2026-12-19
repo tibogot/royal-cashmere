@@ -33,7 +33,8 @@
     "legalNotice": "Legal notice",
     "privacyPolicy": "Privacy policy",
     "terms": "Terms & conditions",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "withdrawal": "Withdraw from contract here"
   },
   "search": {
     "dialogAriaLabel": "Search",
@@ -54,12 +55,12 @@
   },
   "cookieBanner": {
     "title": "Cookies",
-    "textBeforeLinks": "We only use cookies that are strictly necessary for the site to work (shopping bag, customer account and security). By continuing to browse, you accept their use. Please see our",
+    "textBeforeLinks": "This site only uses cookies that are necessary for it to work (shopping bag, customer account, language). No advertising or analytics cookies. To find out more, please see our",
     "cookiePolicyLink": "cookie policy",
     "betweenLinks": "and our",
     "privacyPolicyLink": "privacy policy",
     "textAfterLinks": ".",
-    "accept": "Accept",
+    "accept": "Got it",
     "learnMore": "Learn more"
   },
   "breadcrumbs": {
@@ -224,5 +225,20 @@
       "description": "Royal Cashmere cookie policy."
     },
     "lastUpdated": "Last updated:"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "New arrivals, care tips and offers from the shop.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Your email",
+    "submit": "Sign up",
+    "sending": "Sending…",
+    "success": "Thank you, you are now subscribed to our newsletter.",
+    "consentBefore": "By signing up, you agree to receive our emails. You can unsubscribe at any time with one click from any email. See our",
+    "privacyLink": "privacy policy",
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "failed": "Sign-up failed. Please try again later."
+    }
   }
 }

@@ -16,7 +16,7 @@ import Link from "@/components/LocaleLink";
 export default function CgvContent() {
   const { companyName, mediation } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers("fr");
 
   return (
     <LegalPage
@@ -147,75 +147,138 @@ export default function CgvContent() {
           ]}
         />
         <LegalParagraph>
-          Les délais de livraison sont donnés à titre indicatif. Un retard
-          raisonnable ne peut donner lieu à l&apos;annulation de la commande ni
-          à des dommages et intérêts, sauf en cas de dépassement manifeste et
-          après mise en demeure restée sans effet.
+          Sauf autre délai indiqué lors de la commande, les produits sont livrés
+          au plus tard dans les 30 jours suivant la conclusion du contrat. Si
+          ce délai n&apos;est pas respecté, le client peut demander à{" "}
+          {companyName} de livrer dans un délai supplémentaire adapté. À défaut
+          de livraison dans ce délai supplémentaire, le client peut mettre fin
+          au contrat et obtient le remboursement de toutes les sommes versées,
+          sans délai.
         </LegalParagraph>
         <LegalParagraph>
-          Le transfert des risques et de la propriété intervient à la livraison
-          effective des produits au client ou au transporteur, selon les
-          conditions applicables.
+          Le risque de perte ou d&apos;endommagement des produits est transféré
+          au client lorsque celui-ci, ou une personne qu&apos;il a désignée et
+          qui n&apos;est pas le transporteur, prend physiquement possession des
+          produits. Jusqu&apos;à ce moment, les produits voyagent aux risques de{" "}
+          {companyName}.
         </LegalParagraph>
       </LegalSection>
 
       <LegalSection title="7. Droit de rétractation">
         <LegalParagraph>
-          Conformément au livre VI du Code de droit économique belge, le
-          consommateur dispose d&apos;un délai de 14 jours calendriers à
-          compter du jour de réception des biens pour exercer son droit de
-          rétractation, sans avoir à motiver sa décision ni à supporter de
-          frais, à l&apos;exception des frais de retour.
+          Conformément au livre VI du Code de droit économique, le
+          consommateur qui achète en ligne dispose de 14 jours calendrier pour
+          se rétracter, sans avoir à se justifier. Ce délai court à partir du
+          jour où le consommateur, ou une personne qu&apos;il a désignée,
+          reçoit le produit. Si une commande est livrée en plusieurs colis, le
+          délai court à partir de la réception du dernier colis. Ce droit ne
+          concerne pas les achats faits en boutique.
         </LegalParagraph>
         <LegalParagraph>
-          Pour exercer ce droit, le client doit notifier sa décision à{" "}
-          {companyName} par e-mail à{" "}
+          Le plus simple pour se rétracter est d&apos;utiliser la fonction en
+          ligne{" "}
+          <Link
+            href={routes.withdrawal}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            « Renoncer au contrat ici »
+          </Link>
+          , accessible en bas de chaque page pendant tout le délai de
+          rétractation. Le client y remplit sa déclaration puis la confirme ;
+          il reçoit aussitôt par e-mail un accusé de réception reprenant le
+          contenu de sa déclaration ainsi que la date et l&apos;heure de son
+          envoi.
+        </LegalParagraph>
+        <LegalParagraph>
+          Le client peut aussi informer {companyName} de sa décision avant la
+          fin du délai, par une déclaration claire envoyée par e-mail à{" "}
           <a
             href={`mailto:${email}`}
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             {email}
           </a>{" "}
-          ou par courrier à l&apos;adresse du vendeur, avant l&apos;expiration
-          du délai de rétractation.
+          ou par courrier à l&apos;adresse indiquée à l&apos;article 1. Il peut
+          utiliser le formulaire de rétractation ci-dessous, mais ce n&apos;est
+          pas obligatoire. {companyName} accuse réception de la rétractation
+          sans délai, par e-mail.
         </LegalParagraph>
         <LegalParagraph>
-          Les produits doivent être retournés dans leur état d&apos;origine,
-          non portés, non lavés, avec leurs étiquettes et emballages d&apos;origine
-          intacts, dans un délai de 14 jours suivant la communication de la
-          décision de rétractation. {companyName} se réserve le droit de
-          refuser le remboursement si les produits présentent des signes
-          d&apos;utilisation ou de détérioration.
+          Le client renvoie les produits au plus tard 14 jours après avoir
+          communiqué sa décision. Les frais directs de renvoi sont à sa charge.
+          Le client peut examiner le produit comme il le ferait en magasin. Sa
+          responsabilité n&apos;est engagée que pour la dépréciation du produit
+          résultant d&apos;autres manipulations (par exemple un article porté,
+          lavé ou abîmé) ; dans ce cas, {companyName} peut déduire du
+          remboursement un montant correspondant à cette dépréciation.
         </LegalParagraph>
         <LegalParagraph>
-          Le remboursement des sommes versées, y compris les frais de livraison
-          standard initiaux le cas échéant, interviendra au plus tard dans
-          les 14 jours suivant la réception des produits retournés ou la preuve
-          de leur expédition, selon la première éventualité, par le même moyen
-          de paiement que celui utilisé pour la commande, sauf accord contraire.
+          {companyName} rembourse toutes les sommes versées, y compris les frais
+          de livraison initiaux, au plus tard 14 jours après avoir été informée
+          de la rétractation. Si le client a choisi un mode de livraison plus
+          coûteux que la livraison standard proposée, le supplément n&apos;est
+          pas remboursé. {companyName} peut attendre d&apos;avoir reçu les
+          produits, ou la preuve de leur expédition, avant de rembourser. Le
+          remboursement se fait par le même moyen de paiement que celui utilisé
+          pour la commande, sauf accord exprès du client pour un autre moyen,
+          et sans frais pour lui.
         </LegalParagraph>
         <LegalParagraph>
-          <strong>Exceptions :</strong> conformément à la loi, le droit de
-          rétractation ne s&apos;applique notamment pas aux biens confectionnés
-          selon les spécifications du consommateur ou nettement personnalisés,
-          ni aux biens susceptibles de se détériorer rapidement ou descellés
-          après livraison et ne pouvant être renvoyés pour des raisons
-          d&apos;hygiène ou de protection de la santé.
+          <strong>Exception :</strong> le droit de rétractation ne
+          s&apos;applique pas aux produits confectionnés selon les
+          spécifications du client ou nettement personnalisés (par exemple une
+          broderie à son nom).
         </LegalParagraph>
+        <LegalParagraph>
+          <strong>Formulaire de rétractation</strong> (à remplir et renvoyer
+          uniquement si vous souhaitez vous rétracter) :
+        </LegalParagraph>
+        <div className="mt-4 border border-black/15 p-5 font-serif text-sm leading-relaxed text-black/80 md:text-base">
+          <p>
+            À l&apos;attention de {companyName}, {getCompanyAddress("fr")},{" "}
+            {email} :
+          </p>
+          <p className="mt-3">
+            Je/Nous (*) vous notifie/notifions (*) par la présente ma/notre (*)
+            rétractation du contrat portant sur la vente du bien (*) ci-dessous :
+          </p>
+          <ul className="mt-3 space-y-1">
+            <li>— Commandé le (*) / reçu le (*) :</li>
+            <li>— Numéro de commande :</li>
+            <li>— Nom du (des) consommateur(s) :</li>
+            <li>— Adresse du (des) consommateur(s) :</li>
+            <li>
+              — Signature du (des) consommateur(s) (uniquement en cas de
+              notification du présent formulaire sur papier) :
+            </li>
+            <li>— Date :</li>
+          </ul>
+          <p className="mt-3">(*) Rayez la mention inutile.</p>
+        </div>
       </LegalSection>
 
       <LegalSection title="8. Garanties légales">
         <LegalParagraph>
           Tous les produits bénéficient de la garantie légale de conformité
-          prévue par le livre VI du Code de droit économique belge (2 ans à
-          compter de la délivrance du bien pour les biens neufs) et de la
-          garantie contre les vices cachés conformément au Code civil belge.
+          prévue par les articles 1649bis et suivants de l&apos;ancien Code
+          civil. {companyName} répond de tout défaut de conformité qui existe
+          lors de la livraison et qui apparaît dans un délai de 2 ans à compter
+          de celle-ci. Pendant ces 2 ans, le défaut est présumé avoir existé au
+          moment de la livraison, sauf preuve contraire.
         </LegalParagraph>
         <LegalParagraph>
-          En cas de défaut de conformité, le consommateur peut demander la
-          réparation ou le remplacement du bien. Si cela n&apos;est pas possible
-          ou disproportionné, il peut demander une réduction du prix ou la
-          résolution de la vente, dans les conditions prévues par la loi.
+          Le consommateur informe {companyName} du défaut dans les 2 mois de
+          sa découverte. Il peut demander gratuitement la réparation ou le
+          remplacement du produit. Si ceux-ci sont impossibles, disproportionnés
+          ou ne sont pas réalisés dans un délai raisonnable, il peut obtenir une
+          réduction du prix ou, si le défaut n&apos;est pas mineur, la résolution
+          de la vente et le remboursement.
+        </LegalParagraph>
+        <LegalParagraph>
+          Cette garantie s&apos;ajoute à la garantie contre les vices cachés
+          prévue par les articles 1641 et suivants de l&apos;ancien Code civil.
+          Elle ne couvre pas l&apos;usure normale ni les dommages dus à un
+          entretien non conforme aux instructions de l&apos;étiquette.
         </LegalParagraph>
       </LegalSection>
 
@@ -254,19 +317,6 @@ export default function CgvContent() {
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             {mediation.email}
-          </a>
-          .
-        </LegalParagraph>
-        <LegalParagraph>
-          Le consommateur peut également utiliser la plateforme européenne de
-          règlement en ligne des litiges :{" "}
-          <a
-            href="https://ec.europa.eu/consumers/odr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 transition-opacity hover:opacity-60"
-          >
-            ec.europa.eu/consumers/odr
           </a>
           .
         </LegalParagraph>

@@ -19,7 +19,7 @@ const MEDIATION_WEBSITE = "https://www.consumerombudsman.be/en";
 export default function CgvContent() {
   const { companyName, mediation } = siteConfig.legal;
   const { email, phone } = siteConfig.contact;
-  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers();
+  const { enterpriseNumber, vatNumber, legalForm } = getLegalIdentifiers("en");
 
   return (
     <LegalPage
@@ -146,74 +146,134 @@ export default function CgvContent() {
           ]}
         />
         <LegalParagraph>
-          Delivery times are given for guidance only. A reasonable delay cannot
-          give rise to the cancellation of the order or to damages, except
-          where the delivery time is manifestly exceeded and a formal notice
-          has gone unheeded.
+          Unless another time is stated when the order is placed, products are
+          delivered no later than 30 days after the contract is concluded. If
+          this time is not met, the customer may ask {companyName} to deliver
+          within an additional period appropriate to the circumstances. If the
+          products are not delivered within that additional period, the
+          customer may terminate the contract and is refunded all sums paid,
+          without delay.
         </LegalParagraph>
         <LegalParagraph>
-          Risk and ownership pass upon actual delivery of the products to the
-          customer or to the carrier, in accordance with the applicable
-          conditions.
+          The risk of loss of or damage to the products passes to the customer
+          when the customer, or a person designated by the customer other than
+          the carrier, takes physical possession of the products. Until then,
+          the products travel at the risk of {companyName}.
         </LegalParagraph>
       </LegalSection>
 
       <LegalSection title="7. Right of withdrawal">
         <LegalParagraph>
-          In accordance with Book VI of the Belgian Code of Economic Law, the
-          consumer has a period of 14 calendar days from the day of receipt of
-          the goods in which to exercise the right of withdrawal, without
-          having to give any reason and without incurring any costs other than
-          the cost of returning the goods.
+          In accordance with Book VI of the Code of Economic Law, a consumer
+          who buys online has 14 calendar days to withdraw from the contract,
+          without having to give any reason. This period runs from the day on
+          which the consumer, or a person designated by the consumer, receives
+          the product. If an order is delivered in several parcels, the period
+          runs from receipt of the last parcel. This right does not apply to
+          purchases made in the shop.
         </LegalParagraph>
         <LegalParagraph>
-          To exercise this right, the customer must notify {companyName} of
-          their decision by email to{" "}
+          The easiest way to withdraw is the online{" "}
+          <Link
+            href={routes.withdrawal}
+            className="underline underline-offset-2 transition-opacity hover:opacity-60"
+          >
+            &ldquo;Withdraw from contract here&rdquo;
+          </Link>{" "}
+          function, available at the bottom of every page throughout the
+          withdrawal period. The customer fills in their statement there and
+          confirms it, and immediately receives an acknowledgement by email
+          giving the content of the statement and the date and time it was
+          sent.
+        </LegalParagraph>
+        <LegalParagraph>
+          The customer may also inform {companyName} of their decision before
+          the period expires, by means of a clear statement sent by email
+          to{" "}
           <a
             href={`mailto:${email}`}
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             {email}
           </a>{" "}
-          or by post to the seller&apos;s address, before the withdrawal period
-          expires.
+          or by post to the address given in Article 1. The customer may use
+          the withdrawal form below, but this is not compulsory. {companyName}{" "}
+          acknowledges receipt of the withdrawal without delay, by email.
         </LegalParagraph>
         <LegalParagraph>
-          The products must be returned in their original condition, unworn,
-          unwashed, with their original labels and packaging intact, within 14
-          days of the decision to withdraw being communicated. {companyName}{" "}
-          reserves the right to refuse a refund if the products show signs of
-          use or damage.
+          The customer sends the products back no later than 14 days after
+          communicating their decision. The direct cost of returning them is
+          borne by the customer. The customer may examine the product as they
+          would in a shop. They are liable only for any diminished value of the
+          product resulting from other handling (for example an item that has
+          been worn, washed or damaged); in that case, {companyName} may deduct
+          an amount corresponding to that diminished value from the refund.
         </LegalParagraph>
         <LegalParagraph>
-          The sums paid, including the initial standard delivery charges where
-          applicable, will be refunded no later than 14 days after receipt of
-          the returned products or of proof that they have been sent back,
-          whichever is earlier, using the same means of payment as was used for
-          the order, unless otherwise agreed.
+          {companyName} refunds all sums paid, including the initial delivery
+          charges, no later than 14 days after being informed of the
+          withdrawal. If the customer chose a more expensive type of delivery
+          than the standard delivery offered, the additional cost is not
+          refunded. {companyName} may withhold the refund until it has received
+          the products back, or proof that they have been sent. The refund is
+          made using the same means of payment as was used for the order,
+          unless the customer has expressly agreed to another means, and at no
+          cost to the customer.
         </LegalParagraph>
         <LegalParagraph>
-          <strong>Exceptions:</strong> in accordance with the law, the right of
-          withdrawal does not apply, in particular, to goods made to the
-          consumer&apos;s specifications or clearly personalised, nor to goods
-          liable to deteriorate rapidly, nor to goods that have been unsealed
-          after delivery and cannot be returned for reasons of hygiene or
-          health protection.
+          <strong>Exception:</strong> the right of withdrawal does not apply to
+          products made to the customer&apos;s specifications or clearly
+          personalised (for example embroidery with their name).
         </LegalParagraph>
+        <LegalParagraph>
+          <strong>Withdrawal form</strong> (complete and return this form only
+          if you wish to withdraw from the contract):
+        </LegalParagraph>
+        <div className="mt-4 border border-black/15 p-5 font-serif text-sm leading-relaxed text-black/80 md:text-base">
+          <p>
+            To {companyName}, {getCompanyAddress("en")}, {email}:
+          </p>
+          <p className="mt-3">
+            I/We (*) hereby give notice that I/We (*) withdraw from my/our (*)
+            contract of sale of the following goods (*):
+          </p>
+          <ul className="mt-3 space-y-1">
+            <li>— Ordered on (*) / received on (*):</li>
+            <li>— Order number:</li>
+            <li>— Name of consumer(s):</li>
+            <li>— Address of consumer(s):</li>
+            <li>
+              — Signature of consumer(s) (only if this form is notified on
+              paper):
+            </li>
+            <li>— Date:</li>
+          </ul>
+          <p className="mt-3">(*) Delete as appropriate.</p>
+        </div>
       </LegalSection>
 
       <LegalSection title="8. Legal guarantees">
         <LegalParagraph>
           All products are covered by the legal guarantee of conformity
-          provided for in Book VI of the Belgian Code of Economic Law (2 years
-          from delivery of the goods, for new goods) and by the guarantee
-          against latent defects under the Belgian Civil Code.
+          provided for in Articles 1649bis et seq. of the former Belgian Civil
+          Code. {companyName} is liable for any lack of conformity that exists
+          at the time of delivery and becomes apparent within 2 years of
+          delivery. During those 2 years, the lack of conformity is presumed to
+          have existed at the time of delivery, unless proven otherwise.
         </LegalParagraph>
         <LegalParagraph>
-          In the event of a lack of conformity, the consumer may request that
-          the goods be repaired or replaced. If this is impossible or
-          disproportionate, the consumer may request a price reduction or the
-          termination of the sale, under the conditions laid down by law.
+          The consumer informs {companyName} of the defect within 2 months of
+          discovering it. The consumer may request that the product be repaired
+          or replaced free of charge. If repair or replacement is impossible,
+          disproportionate or not carried out within a reasonable time, the
+          consumer may obtain a price reduction or, if the defect is not minor,
+          the termination of the sale and a refund.
+        </LegalParagraph>
+        <LegalParagraph>
+          This guarantee is in addition to the guarantee against latent defects
+          provided for in Articles 1641 et seq. of the former Belgian Civil
+          Code. It does not cover normal wear and tear or damage caused by care
+          that does not follow the instructions on the label.
         </LegalParagraph>
       </LegalSection>
 
@@ -252,19 +312,6 @@ export default function CgvContent() {
             className="underline underline-offset-2 transition-opacity hover:opacity-60"
           >
             {mediation.email}
-          </a>
-          .
-        </LegalParagraph>
-        <LegalParagraph>
-          The consumer may also use the European online dispute resolution
-          platform:{" "}
-          <a
-            href="https://ec.europa.eu/consumers/odr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 transition-opacity hover:opacity-60"
-          >
-            ec.europa.eu/consumers/odr
           </a>
           .
         </LegalParagraph>

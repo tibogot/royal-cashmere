@@ -92,7 +92,7 @@
       },
       {
         "question": "Levert u in Europa?",
-        "answer": "Ja, wij leveren in heel Europa. De levertermijnen en verzendkosten worden bij het plaatsen van uw bestelling vermeld. U kunt uw aankopen ook rechtstreeks afhalen in onze boetiek in Ukkel."
+        "answer": "Ja. Levering kost € 6,95 in België en € 14,95 in de rest van Europa, en is gratis vanaf € 150. U kunt uw aankopen ook gratis afhalen in onze boetiek in Ukkel."
       },
       {
         "question": "Kan ik een product terugsturen als het mij niet bevalt?",
@@ -126,5 +126,58 @@
       "cachemire": "Kasjmier",
       "maille": "Breigoed"
     }
+  },
+  "withdrawal": {
+    "metaTitle": "Overeenkomst herroepen",
+    "metaDescription": "Herroep online een aankoop bij Royal Cashmere binnen 14 dagen na ontvangst van uw bestelling.",
+    "title": "Overeenkomst herroepen",
+    "intro": [
+      "Online gekocht en van gedachten veranderd? U hebt 14 dagen vanaf de ontvangst van uw bestelling om de aankoop te herroepen, zonder opgave van redenen.",
+      "Vul het formulier in, controleer het en bevestig. U ontvangt meteen een ontvangstbevestiging per e-mail. Stuur de artikelen daarna binnen 14 dagen terug, op eigen kosten. Wij betalen u uiterlijk 14 dagen na uw herroeping terug."
+    ],
+    "termsBefore": "De volledige voorwaarden staan in artikel 7 van onze",
+    "termsLink": "algemene verkoopvoorwaarden",
+    "errors": {
+      "notConfigured": "Het onlineformulier is tijdelijk niet beschikbaar. Stuur uw herroeping per e-mail naar {email}: die is even geldig.",
+      "sendFailed": "Het verzenden is mislukt. Probeer het opnieuw, of stuur uw herroeping per e-mail naar {email}.",
+      "generic": "Er is iets misgegaan. Probeer het opnieuw.",
+      "name": "Vul uw naam in.",
+      "email": "Vul een geldig e-mailadres in.",
+      "orderNumber": "Vul uw bestelnummer in. U vindt het in de e-mail met de bevestiging van uw bestelling."
+    },
+    "ackEmail": {
+      "subject": "Ontvangstbevestiging van uw herroeping – bestelling {orderNumber}",
+      "greeting": "Beste {name},",
+      "received": "Wij hebben uw herroeping goed ontvangen op {submittedAt}. Dit is de inhoud ervan:",
+      "returnGoods": "Stuur de artikelen binnen 14 dagen terug naar het volgende adres: {address}. De kosten voor het terugsturen zijn voor uw rekening.",
+      "refund": "Wij betalen u uiterlijk 14 dagen na de datum van uw herroeping terug, met het betaalmiddel dat u voor de bestelling gebruikte. Wij mogen wachten met terugbetalen tot wij de artikelen of het bewijs van verzending hebben ontvangen.",
+      "keep": "Bewaar deze e-mail: hij geldt als bewijs van de datum van uw herroeping.",
+      "signature": "Het team van Royal Cashmere"
+    }
+  },
+  "withdrawalForm": {
+    "statement": "Ik deel u hierbij mede dat ik onze overeenkomst betreffende de verkoop van de volgende goederen herroep.",
+    "nameLabel": "Naam",
+    "namePlaceholder": "Voornaam en naam *",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "E-mailadres van de bestelling *",
+    "orderNumberLabel": "Bestelnummer",
+    "orderNumberPlaceholder": "Bestelnummer *",
+    "orderedOnLabel": "Besteld op",
+    "receivedOnLabel": "Ontvangen op",
+    "itemsLabel": "Artikelen",
+    "itemsPlaceholder": "Betrokken artikelen (leeg laten voor de hele bestelling)",
+    "wholeOrder": "De hele bestelling",
+    "notGiven": "Niet opgegeven",
+    "companyLabel": "Bedrijf",
+    "continue": "Doorgaan",
+    "reviewTitle": "Controleer uw herroeping",
+    "reviewIntro": "Er wordt niets verzonden zolang u niet hebt bevestigd.",
+    "edit": "Wijzigen",
+    "confirm": "Herroeping bevestigen",
+    "sending": "Bezig met verzenden…",
+    "sentTitle": "Uw herroeping is geregistreerd",
+    "sent": "Wij hebben ze ontvangen op {submittedAt}. Er is een ontvangstbevestiging verstuurd naar {email}.",
+    "sentReturn": "Stuur de artikelen binnen 14 dagen terug naar het volgende adres: {address}."
   }
 }
